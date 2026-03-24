@@ -1,16 +1,24 @@
 import { Field, Form, Formik } from 'formik';
-import React from 'react'
+import React, { useContext } from 'react'
 import { useSaveAppointment } from '../../hooks/useAppointment';
 import Loading from '../Loading';
 import ErrorMessage from '../ErrorMessage';
+import { AuthContext } from '../../context/AuthContext';
+import { useNavigate } from 'react-router-dom';
 
 const AppointmentForm = ({setShowAppointmentForm,appointmentData}) => {
 
   const { addAppointment,loading,error } = useSaveAppointment();
+  const { isAuth } = useContext(AuthContext);
+  const navigate =useNavigate();
 
     const handleClick = (values) => {
-      console.log(values);
-      addAppointment(values);
+
+      if(isAuth){
+        addAppointment(values);
+      }else{
+        navigate("/register");
+      }
     }
 
     if (loading) return <Loading/>;
