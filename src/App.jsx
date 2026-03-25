@@ -18,6 +18,7 @@ import Specialties from './views/Specialties'
 import AvailableSlots from './views/AvailableSlots'
 import PatientProfile from './views/PatientProfile'
 import DoctorAppointments from './views/DoctorAppointments'
+import NotFound from './views/NotFound'
 
 function App() {
   
@@ -27,7 +28,7 @@ function App() {
         <Routes>
           <Route element={<Layout/>}>
             <Route path='/' element={<Home/>}/>
-            <Route path="/specialty/:specialtyId" element={<DoctorsBySpecialty/>}/>  
+            <Route path='/specialty/:specialtyId' element={<DoctorsBySpecialty/>}/>  
             <Route path='/doctors' element={<Doctors/>}/>
             <Route path='/patients' element={<Patients/>}/>
             <Route path='/schedules' element={<Schedules/>}/>
@@ -38,6 +39,7 @@ function App() {
             <Route path='/availableSlots/:doctorId' element={<AvailableSlots/>}/>
             <Route path='/login' element={<LoginForm/>}/>
             <Route path='/register' element={<RegisterForm/>}/>
+            <Route path='*' element={<NotFound />} />
           </Route>
         </Routes>
       </AuthProvider>
